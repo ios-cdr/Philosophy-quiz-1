@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philosophy of Language — Study Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161A1F;
+    --surface:#1E252C;
+    --surface-2:#242C34;
+    --parchment:#EDE6D6;
+    --muted:#93A0A8;
+    --amber:#D9A441;
+    --teal:#4F8482;
+    --correct:#7C9473;
+    --wrong:#C6584A;
+    --line:rgba(237,230,214,0.12);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:48px 24px 80px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  h1{
+    font-family:'Newsreader',serif;
+    font-weight:500;
+    font-size:clamp(32px,5vw,52px);
+    line-height:1.08;
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--amber);
+  }
+  .sub{
+    color:var(--muted);
+    font-size:16px;
+    max-width:52ch;
+    margin:0 0 40px;
+  }
+  .sign-divider{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:64px;
+    margin:0 auto;
+    font-family:'Newsreader',serif;
+    font-style:italic;
+    color:var(--muted);
+    font-size:15px;
+  }
+  .sign-divider .top{padding-bottom:4px;}
+  .sign-divider .bar{width:100%;height:1px;background:var(--line);}
+  .sign-divider .bottom{padding-top:4px;}
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:56px 0 18px;
+  }
+  .topics{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:14px;
+  }
+  .topic-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    cursor:pointer;
+    text-align:left;
+    color:var(--parchment);
+    font-family:inherit;
+    transition:border-color .15s ease, transform .15s ease, background .15s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .topic-card:hover{
+    border-color:var(--amber);
+    transform:translateY(-2px);
+    background:var(--surface-2);
+  }
+  .topic-card:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:2px;
+  }
+  .topic-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--teal);
+    letter-spacing:0.08em;
+  }
+  .topic-title{
+    font-family:'Newsreader',serif;
+    font-size:20px;
+    margin:8px 0 6px;
+    line-height:1.25;
+  }
+  .topic-desc{
+    color:var(--muted);
+    font-size:13.5px;
+    line-height:1.45;
+  }
+  .topic-meta{
+    margin-top:14px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+  }
+  .topic-progress-pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    padding:2px 8px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
+  .topic-progress-pill.done{
+    color:var(--correct);
+    border-color:var(--correct);
+  }
+  .mixed-btn{
+    margin-top:18px;
+    width:100%;
+    background:transparent;
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    color:var(--muted);
+    padding:16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:border-color .15s, color .15s;
+  }
+  .mixed-btn:hover{border-color:var(--amber);color:var(--amber);}
+  .quiz-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:22px;
+    gap:16px;
+  }
+  .back-btn{
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    cursor:pointer;
+    padding:0;
+    letter-spacing:0.05em;
+  }
+  .back-btn:hover{color:var(--amber);}
+  .progress-track{
+    height:2px;
+    background:var(--line);
+    border-radius:2px;
+    overflow:hidden;
+    margin-bottom:32px;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--amber);
+    transition:width .3s ease;
+  }
+  .q-ratio{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .q-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .q-topic-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    color:var(--teal);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+  }
+  .q-text{
+    font-family:'Newsreader',serif;
+    font-size:23px;
+    line-height:1.4;
+    margin:14px 0 26px;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .option{
+    text-align:left;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    cursor:pointer;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    transition:border-color .12s, background .12s;
+  }
+  .option:hover:not(.locked){
+    border-color:var(--amber);
+  }
+  .option:focus-visible{outline:2px solid var(--amber); outline-offset:2px;}
+  .option .letter{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--muted);
+    font-size:13px;
+    flex-shrink:0;
+  }
+  .option.correct{
+    border-color:var(--correct);
+    background:rgba(124,148,115,0.14);
+  }
+  .option.correct .letter{color:var(--correct);}
+  .option.wrong{
+    border-color:var(--wrong);
+    background:rgba(198,88,74,0.12);
+  }
+  .option.wrong .letter{color:var(--wrong);}
+  .option.locked{cursor:default;}
+  .explain{
+    margin-top:20px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-size:14.5px;
+    color:var(--muted);
+    line-height:1.6;
+    display:none;
+  }
+  .explain.show{display:block;}
+  .explain strong{color:var(--parchment);}
+  .q-footer{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:24px;
+  }
+  .next-btn{
+    background:var(--amber);
+    color:var(--ink);
+    border:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .next-btn.show{opacity:1;pointer-events:auto;}
+  .next-btn:hover{background:#e5b45a;}
+  .results{
+    text-align:center;
+    padding:40px 20px;
+  }
+  .score-big{
+    font-family:'Newsreader',serif;
+    font-style:italic;
+    font-size:64px;
+    color:var(--amber);
+    margin:20px 0 4px;
+  }
+  .score-label{
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .score-msg{
+    font-family:'Newsreader',serif;
+    font-size:19px;
+    margin:22px 0 34px;
+    color:var(--parchment);
+    max-width:44ch;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .review-list{
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin:30px 0;
+  }
+  .review-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:14px;
+  }
+  .review-item .rq{color:var(--parchment);margin-bottom:6px;font-weight:500;}
+  .review-item .ra-wrong{color:var(--wrong);font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  .review-item .ra-correct{color:var(--correct);font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  .result-actions{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--parchment);
+  }
+  .btn.primary{background:var(--amber);color:var(--ink);border-color:var(--amber);}
+  .btn:hover{border-color:var(--amber);}
+  .hidden{display:none !important;}
+  footer{
+    text-align:center;
+    margin-top:70px;
+    color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="view-home">
+    <div class="eyebrow">Philosophy of Language · Study Companion</div>
+    <h1>What does it mean<br>to <em>mean</em> something?</h1>
+    <p class="sub">Seven topics from the course outline, turned into questions you can actually get wrong and learn from. Pick a topic, or run the full mix.</p>
+
+    <div class="sign-divider">
+      <span class="top">signifiant</span>
+      <span class="bar"></span>
+      <span class="bottom">signifié</span>
+    </div>
+
+    <div class="section-label">Topics</div>
+    <div class="topics" id="topic-grid"></div>
+    <button class="mixed-btn" id="mixed-btn">Run all topics, mixed order →</button>
+
+    <footer>Built for revision · your answers stay in this browser tab only</footer>
+  </div>
+
+  <div id="view-quiz" class="hidden">
+    <div class="quiz-header">
+      <button class="back-btn" id="quit-btn">← back to topics</button>
+      <span class="q-ratio" id="q-ratio">1 / 6</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+    <div class="q-card">
+      <div class="q-topic-tag" id="q-topic-tag">Topic</div>
+      <div class="q-text" id="q-text">Question text</div>
+      <div class="options" id="q-options"></div>
+      <div class="explain" id="q-explain"></div>
+      <div class="q-footer">
+        <button class="next-btn" id="next-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-results" class="hidden">
+    <div class="results">
+      <div class="score-label">Score</div>
+      <div class="score-big" id="score-big">0 / 0</div>
+      <p class="score-msg" id="score-msg"></p>
+      <div class="review-list" id="review-list"></div>
+      <div class="result-actions">
+        <button class="btn primary" id="retry-btn">Retry this set</button>
+        <button class="btn" id="home-btn">Back to topics</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TOPICS = [
+  {
+    id: "intro",
+    title: "Introduction to Philosophy of Language",
+    desc: "Nature of language, communication, signs, language and thought.",
+    questions: [
+      {
+        q: "Which feature is most often cited as distinguishing human language from animal communication systems?",
+        options: ["Productivity — the ability to generate infinite novel expressions from finite rules", "Volume of sounds produced", "Use of vocal cords", "Ability to communicate danger"],
+        correct: 0,
+        explain: "Productivity (or 'creativity') refers to the capacity to produce and understand an unlimited number of new sentences using a finite vocabulary and grammar — a hallmark distinguishing human language from fixed-signal animal communication."
+      },
+      {
+        q: "Signs are commonly divided by their relationship to what they represent. A sign that resembles its object (like a portrait) is called:",
+        options: ["Symbol", "Icon", "Index", "Referent"],
+        correct: 1,
+        explain: "In semiotics (Peirce's classification), an icon resembles its object; an index is causally/physically connected to it (smoke for fire); a symbol is connected only by convention (most words)."
+      },
+      {
+        q: "The view that language is not merely a tool for expressing pre-formed thoughts, but actively shapes how we think, is most associated with:",
+        options: ["Behaviourism", "Linguistic relativity (the Sapir–Whorf hypothesis)", "Logical atomism", "Verificationism"],
+        correct: 1,
+        explain: "Linguistic relativity holds that the structure of a language influences its speakers' cognition and worldview — a claim about the language–thought relationship central to this topic."
+      },
+      {
+        q: "Which of these is the best definition of 'philosophy of language' as a branch of philosophy?",
+        options: ["The study of how many languages exist in the world", "The study of grammar rules across cultures", "The philosophical study of the nature, origin, and use of language, and how it relates to meaning, truth, and thought", "A subfield of literature concerned with style"],
+        correct: 2,
+        explain: "Philosophy of language investigates foundational questions about meaning, reference, truth, and communication — not the empirical study of grammar (that is linguistics)."
+      },
+      {
+        q: "Saussure's distinction between the 'signifier' and the 'signified' refers to:",
+        options: ["The word/sound-image and the concept it evokes", "The speaker and the listener", "The sentence and the paragraph", "Truth and falsity"],
+        correct: 0,
+        explain: "For Saussure, a linguistic sign unites a signifier (the sound-image or written form) with a signified (the mental concept), and the relationship between them is arbitrary and conventional."
+      },
+      {
+        q: "Why is the relationship between a word and its meaning generally described as 'arbitrary' in mainstream linguistic theory?",
+        options: ["Because words have no meaning at all", "Because there is no natural or necessary connection between a sound/form and the concept it represents", "Because every language has the same words", "Because speakers can never understand each other"],
+        correct: 1,
+        explain: "Arbitrariness means the link between signifier and signified is a matter of convention, not natural necessity — which is why different languages use entirely different words for the same concept."
+      }
+    ]
+  },
+  {
+    id: "history",
+    title: "Historical Development",
+    desc: "Ancient, medieval, modern, and contemporary philosophy of language.",
+    questions: [
+      {
+        q: "In Plato's dialogue Cratylus, the central debate concerns whether names are correct by:",
+        options: ["Convention or nature", "Sound or spelling", "Length or brevity", "Poetry or prose"],
+        correct: 0,
+        explain: "Cratylus stages the debate between naturalism (names are inherently fitted to their objects) and conventionalism (names are correct merely by agreement) — one of the earliest philosophical discussions of meaning."
+      },
+      {
+        q: "Medieval philosophy of language was strongly shaped by debates over universals and by work on:",
+        options: ["Quantum logic", "Signification and the properties of terms (e.g. in Ockham and the Modistae)", "Computer algorithms", "Genetics and inheritance"],
+        correct: 1,
+        explain: "Medieval logicians developed detailed theories of signification, supposition, and the properties of terms, building on Aristotelian logic to analyze how words signify things."
+      },
+      {
+        q: "The 'linguistic turn' in 20th-century philosophy refers to:",
+        options: ["The move to make all philosophy poetic", "Philosophy's shift toward treating problems of meaning and language as central to, or even constitutive of, philosophical inquiry", "The invention of new alphabets", "A turn away from studying logic"],
+        correct: 1,
+        explain: "The linguistic turn, associated with Frege, Russell, early Wittgenstein and others, made the analysis of language a primary method — and often the primary subject matter — of philosophy."
+      },
+      {
+        q: "Which figure is most associated with founding modern philosophy of language through his work on sense and reference in the late 19th century?",
+        options: ["Gottlob Frege", "René Descartes", "Confucius", "Thomas Aquinas"],
+        correct: 0,
+        explain: "Frege's 1892 paper 'On Sense and Reference' (Über Sinn und Bedeutung) is a founding text of modern philosophy of language, introducing the sense/reference distinction."
+      },
+      {
+        q: "Contemporary philosophy of language (post-1950s) is marked by increased attention to:",
+        options: ["Purely poetic uses of language only", "Ordinary language use, speech acts, pragmatics, and context-dependence", "Abandoning logic entirely", "A return to pure Latin grammar"],
+        correct: 1,
+        explain: "The later 20th century saw a shift (via Wittgenstein, Austin, Grice, and others) toward how language is actually used in context — ordinary language philosophy, speech act theory, and pragmatics."
+      }
+    ]
+  },
+  {
+    id: "theories",
+    title: "Theories of Meaning",
+    desc: "Referential, ideational, verification, truth-conditional, use, and hermeneutic theories.",
+    questions: [
+      {
+        q: "The referential theory of meaning holds that the meaning of a word is:",
+        options: ["The mental image it produces", "The object or entity it stands for in the world", "The rule for its correct use", "Whether it can be empirically verified"],
+        correct: 1,
+        explain: "On the referential (or 'denotational') theory, a word's meaning just is the thing it refers to — a view that runs into trouble with words that seem meaningful but lack a referent (like 'unicorn')."
+      },
+      {
+        q: "A famous objection to the referential theory of meaning is that it cannot easily explain the meaningfulness of:",
+        options: ["Proper names of real people", "Words for physical objects like 'table'", "Words with no existing referent, such as 'unicorn', or terms like 'and' and 'not'", "Nouns in general"],
+        correct: 2,
+        explain: "If meaning just is the referent, non-referring terms (unicorn) and non-referring word-types (logical connectives like 'and') become puzzling, since they seem meaningful without picking out a thing."
+      },
+      {
+        q: "The ideational theory of meaning, associated with thinkers like Locke, holds that words signify:",
+        options: ["Ideas in the mind of the speaker", "Physical sound waves", "Grammatical categories", "Nothing at all"],
+        correct: 0,
+        explain: "The ideational theory treats meaning as the mental idea a word is used to express or evoke — words are signs of ideas, not directly of things."
+      },
+      {
+        q: "The verification theory of meaning, championed by logical positivists, holds that a statement is meaningful only if:",
+        options: ["It rhymes", "It can, at least in principle, be verified (or falsified) by empirical observation", "It is written in formal logic", "It expresses an emotion"],
+        correct: 1,
+        explain: "Verificationism ties cognitive meaningfulness to empirical verifiability — statements that cannot in principle be checked against experience (e.g. many metaphysical claims) were dismissed as meaningless."
+      },
+      {
+        q: "The truth-conditional theory of meaning holds that to know the meaning of a sentence is to know:",
+        options: ["Who wrote it", "The conditions under which it would be true", "How long it is", "Its grammatical tense only"],
+        correct: 1,
+        explain: "On this view, associated with Frege, Tarski and Davidson, understanding a sentence's meaning is understanding what the world would have to be like for the sentence to be true."
+      },
+      {
+        q: "The 'use theory of meaning' is most closely associated with which slogan?",
+        options: ["'Meaning is reference'", "'The meaning of a word is its use in the language'", "'Meaning is a mental image'", "'Only verifiable statements are meaningful'"],
+        correct: 1,
+        explain: "This is Wittgenstein's slogan from the Philosophical Investigations: meaning is constituted by how an expression is actually used within a language-game and form of life, not by a fixed referent or mental object."
+      },
+      {
+        q: "A hermeneutic theory of meaning treats meaning primarily as a matter of:",
+        options: ["Physical measurement", "Interpretation, understanding, and context (e.g. within a text, tradition, or dialogue)", "Mathematical proof", "Biological instinct"],
+        correct: 1,
+        explain: "Hermeneutics (Schleiermacher, Gadamer) treats meaning as something arrived at through interpretation, shaped by context, tradition, and the interpreter's own horizon of understanding."
+      }
+    ]
+  },
+  {
+    id: "reference",
+    title: "Meaning and Reference",
+    desc: "Sense/reference, denotation/connotation, naming and necessity, descriptions, indexicals.",
+    questions: [
+      {
+        q: "Frege's classic example distinguishing sense from reference involves 'the Morning Star' and 'the Evening Star'. His point was that these two expressions:",
+        options: ["Have different senses but the same reference (both refer to Venus)", "Have the same sense and the same reference", "Refer to two different planets", "Have no reference at all"],
+        correct: 0,
+        explain: "Both terms refer to the planet Venus, so they share a reference — but they present it differently ('seen in the morning' vs 'seen in the evening'), so they differ in sense. This explains why 'the Morning Star is the Evening Star' is informative, unlike 'the Morning Star is the Morning Star'."
+      },
+      {
+        q: "In semantics, 'denotation' most closely refers to a word's:",
+        options: ["Emotional overtones", "Literal, dictionary-type reference", "Poetic rhythm", "Historical spelling"],
+        correct: 1,
+        explain: "Denotation is the literal or primary reference of a term, in contrast to connotation, which covers the associated or secondary meanings and emotional associations it carries."
+      },
+      {
+        q: "'Connotation' refers to:",
+        options: ["The literal object referred to", "The associated, secondary, or emotional meanings attached to a word beyond its literal sense", "Only technical/scientific meanings", "The grammatical part of speech"],
+        correct: 1,
+        explain: "Connotation covers what a word suggests or implies beyond its core denotation — e.g. 'home' denotes a dwelling but connotes warmth and belonging."
+      },
+      {
+        q: "Saul Kripke's 'Naming and Necessity' famously argues that proper names function as:",
+        options: ["Disguised definite descriptions that can shift reference across possible worlds", "Rigid designators — terms that refer to the same object in every possible world in which that object exists", "Purely arbitrary sounds with no reference", "Predicates, like adjectives"],
+        correct: 1,
+        explain: "Kripke argued against the description theory of names, proposing instead that proper names are rigid designators: 'Aristotle' refers to the same individual in every possible world where he exists, unlike a description such as 'the teacher of Alexander', which could apply to someone else."
+      },
+      {
+        q: "Russell's theory of descriptions analyzes a sentence like 'The present King of France is bald' as:",
+        options: ["Meaningless", "A disguised existential claim that can be false (not meaningless) if no such king exists", "Necessarily true", "A proper name"],
+        correct: 1,
+        explain: "Russell treated definite descriptions as quantified expressions asserting existence and uniqueness; since no King of France currently exists, the sentence comes out false rather than meaningless or truth-valueless."
+      },
+      {
+        q: "Words like 'I', 'here', 'now', and 'this' are classified in philosophy of language as:",
+        options: ["Indexicals (or demonstratives) — expressions whose reference depends on the context of utterance", "Proper names", "Logical connectives", "Verbs of motion"],
+        correct: 0,
+        explain: "Indexicals and demonstratives get their reference fixed by features of the context of utterance (who is speaking, where, when) rather than by a fixed descriptive content."
+      },
+      {
+        q: "What is the key difference between an indexical like 'I' and a demonstrative like 'this'?",
+        options: ["There is no difference; the terms are interchangeable", "Demonstratives typically require an accompanying gesture or contextual pointing to fix their reference, while pure indexicals like 'I' fix reference automatically from context (the speaker)", "Indexicals are always false", "Demonstratives never change reference"],
+        correct: 1,
+        explain: "'I' automatically refers to whoever is speaking, requiring no pointing. 'This' or 'that', by contrast, typically depends on an accompanying demonstration (a gesture, gaze, or salient context) to fix what is being referred to."
+      }
+    ]
+  },
+  {
+    id: "reality",
+    title: "Language and Reality",
+    desc: "Correspondence, truth/falsity, logical positivism, ordinary language philosophy.",
+    questions: [
+      {
+        q: "The correspondence theory of truth holds that a statement is true when:",
+        options: ["It corresponds to, or accurately describes, an actual fact or state of affairs in the world", "It is internally consistent with other beliefs", "It is useful for practical purposes", "Everyone agrees with it"],
+        correct: 0,
+        explain: "Correspondence theory ties truth to a relation between language (or belief) and mind-independent reality: a statement is true just in case it matches the facts."
+      },
+      {
+        q: "Logical positivism (the Vienna Circle) held that meaningful statements fall into which categories?",
+        options: ["Only poetic statements", "Analytic (true/false by meaning/logic alone) and empirically verifiable synthetic statements — with metaphysics treated as meaningless", "Only statements about God", "Only mathematical statements"],
+        correct: 1,
+        explain: "Logical positivists divided meaningful statements into analytic truths (logic, mathematics) and synthetic statements verifiable by experience, rejecting traditional metaphysics as cognitively meaningless (though possibly emotionally expressive)."
+      },
+      {
+        q: "A major criticism of logical positivism's verification principle is that:",
+        options: ["It is itself unverifiable by its own standard, making it self-undermining", "It verifies too many statements", "It was universally accepted without objection", "It only applies to mathematics"],
+        correct: 0,
+        explain: "The verification principle ('a statement is meaningful only if verifiable') is not itself empirically verifiable nor a mere logical truth, which critics argued makes it meaningless by its own criterion — a classic self-refutation objection."
+      },
+      {
+        q: "Ordinary language philosophy (associated with the later Wittgenstein, Austin, and Ryle) approaches philosophical problems by:",
+        options: ["Building ideal formal languages to replace natural language", "Closely examining how words are actually used in everyday, ordinary contexts, treating many philosophical problems as confusions arising from misuse of language", "Ignoring language entirely and focusing on physics", "Reducing all meaning to verification"],
+        correct: 1,
+        explain: "Ordinary language philosophers held that many traditional philosophical puzzles dissolve once we carefully attend to the everyday use of words, rather than trying to construct artificial ideal languages (as logical atomists and positivists had aimed to do)."
+      },
+      {
+        q: "The idea that language 'pictures' reality, with propositions mirroring facts in the world, is most associated with:",
+        options: ["The early Wittgenstein of the Tractatus Logico-Philosophicus (the 'picture theory' of meaning)", "The later Wittgenstein of the Investigations", "Aristotle's Poetics", "Behaviourist psychology"],
+        correct: 0,
+        explain: "In the Tractatus, Wittgenstein proposed that propositions are logical pictures of facts, sharing a structure ('logical form') with the states of affairs they represent — a view he later abandoned in favor of the use theory."
+      }
+    ]
+  },
+  {
+    id: "contemporary",
+    title: "Contemporary Issues",
+    desc: "AI and natural language, gender and language, African philosophy, language in society.",
+    questions: [
+      {
+        q: "A key philosophical question about artificial vs natural language concerns whether machine language processing involves genuine:",
+        options: ["Electricity", "Understanding/meaning (intentionality), or merely syntactic symbol manipulation without comprehension", "Grammar rules", "Speed of computation"],
+        correct: 1,
+        explain: "Debates here (echoing Searle's 'Chinese Room' argument) ask whether a system that manipulates symbols correctly according to rules genuinely understands meaning, or merely simulates understanding without any real grasp of content."
+      },
+      {
+        q: "Feminist philosophy of language has examined how language can:",
+        options: ["Have no relation to social power at all", "Encode and reinforce gender bias (e.g. through generic masculine terms or asymmetric vocabulary) and shape social perceptions of gender", "Only be studied through grammar textbooks", "Be entirely gender-neutral in every language"],
+        correct: 1,
+        explain: "Scholars in this area analyze how vocabulary, grammatical gender, and default terms (e.g. 'mankind', generic 'he') can encode and perpetuate gendered assumptions, and how language use both reflects and shapes social attitudes about gender."
+      },
+      {
+        q: "African philosophy of language has raised important questions about:",
+        options: ["Whether indigenous African languages can adequately express philosophical concepts, and the effects of colonial languages on African thought and identity", "Only the phonetics of Bantu languages", "Whether Africa has any languages at all", "Purely European linguistic theories with no local relevance"],
+        correct: 0,
+        explain: "A recurring theme is the tension between philosophizing in colonial/European languages versus indigenous African languages, and how this choice affects the expression, preservation, and development of African philosophical concepts."
+      },
+      {
+        q: "The study of 'language in society' (sociolinguistics-informed philosophy of language) is centrally concerned with:",
+        options: ["How social factors — class, identity, power, community — shape and are shaped by language use", "Only the etymology of ancient words", "Proving that all dialects are identical", "Removing language from any social context"],
+        correct: 0,
+        explain: "This area examines how language variation, dialect, register, and linguistic norms connect to social identity, power relations, and community membership — treating language as inseparable from its social context."
+      }
+    ]
+  },
+  {
+    id: "private",
+    title: "Private Language Argument",
+    desc: "Wittgenstein's argument, public vs private meaning.",
+    questions: [
+      {
+        q: "In Wittgenstein's private language argument, a 'private language' is defined as a language whose words:",
+        options: ["Refer to sensations known only to the speaker, and which in principle no one else could understand", "Only rich people can learn", "Uses secret alphabets", "Is spoken quietly"],
+        correct: 0,
+        explain: "Wittgenstein defines a private language as one referring exclusively to the speaker's immediate private sensations, such that its terms are, in principle, unintelligible to anyone but the speaker."
+      },
+      {
+        q: "Wittgenstein's core objection to the possibility of a private language centers on the problem of:",
+        options: ["Spelling", "There being no way to distinguish correct from merely 'seeming correct' use of a private term, since there is no independent check on the speaker's memory or usage", "Private languages being too easy to learn", "Grammar being too complex"],
+        correct: 1,
+        explain: "Without any public, communal standard to check against, whatever seems right to the private speaker simply is 'right' for them — collapsing the distinction between actually following a rule correctly and merely believing one has. Wittgenstein argues this makes the very idea of a private rule (and hence a private language) incoherent."
+      },
+      {
+        q: "The famous 'beetle in a box' thought experiment is used by Wittgenstein to illustrate that:",
+        options: ["Even if each person has a private inner object ('beetle'), the word for it in the shared language gets its meaning from public use, not from the private object itself, which could even be irrelevant to communication", "Everyone literally owns a beetle", "Private sensations don't exist", "Boxes are a metaphor for grammar"],
+        correct: 0,
+        explain: "Each person has a box only they can look into, containing a 'beetle' (a stand-in for private sensation). Wittgenstein argues that even if the contents vary or are irrelevant, the word 'beetle' still functions in the language via its public use — showing meaning cannot rest on private, inaccessible objects."
+      },
+      {
+        q: "The private language argument is often taken to support which broader conclusion in philosophy of language?",
+        options: ["That meaning is fundamentally a private, individual matter", "That meaning is fundamentally social/public — dependent on shared rules, criteria, and practices within a community", "That language cannot express any sensations at all", "That only mathematics can be meaningful"],
+        correct: 1,
+        explain: "The argument is widely read as supporting the view that meaning and rule-following require public, communally checkable criteria — reinforcing Wittgenstein's broader use theory of meaning as grounded in shared 'forms of life'."
+      },
+      {
+        q: "How does the private language argument relate to the distinction between 'public' and 'private' meaning?",
+        options: ["It shows the distinction is meaningless because nothing is ever public", "It argues that what looks like 'private meaning' (meaning known only introspectively to one person) cannot actually constitute a functioning language, because genuine meaning requires publicly checkable rule-following", "It proves private meaning is more reliable than public meaning", "It has nothing to do with that distinction"],
+        correct: 1,
+        explain: "The argument directly targets the idea that meaning could be grounded purely privately; Wittgenstein contends that without public criteria for correct use, the notion of 'privately meaning something' by a sign breaks down."
+      }
+    ]
+  }
+];
+
+let session = { questions: [], index: 0, correctCount: 0, missed: [], label: "" };
+let progressStore = {};
+
+const homeView = document.getElementById('view-home');
+const quizView = document.getElementById('view-quiz');
+const resultsView = document.getElementById('view-results');
+const topicGrid = document.getElementById('topic-grid');
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function renderTopics(){
+  topicGrid.innerHTML = "";
+  TOPICS.forEach((t, i) => {
+    const card = document.createElement('button');
+    card.className = 'topic-card';
+    const prog = progressStore[t.id];
+    const pillHTML = prog
+      ? `<span class="topic-progress-pill ${prog.best===prog.total ? 'done':''}">${prog.best}/${prog.total}</span>`
+      : `<span class="topic-progress-pill">not started</span>`;
+    card.innerHTML = `
+      <div class="topic-num">0${i+1}</div>
+      <div class="topic-title">${t.title}</div>
+      <div class="topic-desc">${t.desc}</div>
+      <div class="topic-meta"><span>${t.questions.length} questions</span>${pillHTML}</div>
+    `;
+    card.addEventListener('click', () => startQuiz(t.id));
+    topicGrid.appendChild(card);
+  });
+}
+
+function startQuiz(topicId){
+  let qs = [];
+  let label = "";
+  if(topicId === 'ALL'){
+    TOPICS.forEach(t => {
+      t.questions.forEach(q => qs.push({...q, topicTitle: t.title, topicId: t.id}));
+    });
+    qs = shuffle(qs);
+    label = "All topics";
+  } else {
+    const t = TOPICS.find(t => t.id === topicId);
+    qs = t.questions.map(q => ({...q, topicTitle: t.title, topicId: t.id}));
+    label = t.title;
+  }
+  session = { questions: qs, index: 0, correctCount: 0, missed: [], label, topicId };
+  homeView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const total = session.questions.length;
+  const q = session.questions[session.index];
+  document.getElementById('q-ratio').textContent = `${session.index+1} / ${total}`;
+  document.getElementById('progress-fill').style.width = `${(session.index/total)*100}%`;
+  document.getElementById('q-topic-tag').textContent = q.topicTitle;
+  document.getElementById('q-text').textContent = q.q;
+
+  const optsWrap = document.getElementById('q-options');
+  optsWrap.innerHTML = "";
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i));
+    optsWrap.appendChild(btn);
+  });
+
+  document.getElementById('q-explain').classList.remove('show');
+  document.getElementById('q-explain').textContent = "";
+  document.getElementById('next-btn').classList.remove('show');
+}
+
+function selectAnswer(chosenIndex){
+  const q = session.questions[session.index];
+  const optsWrap = document.getElementById('q-options');
+  const buttons = optsWrap.querySelectorAll('.option');
+  buttons.forEach((b, i) => {
+    b.classList.add('locked');
+    b.disabled = true;
+    if(i === q.correct) b.classList.add('correct');
+    if(i === chosenIndex && chosenIndex !== q.correct) b.classList.add('wrong');
+  });
+
+  const isCorrect = chosenIndex === q.correct;
+  if(isCorrect){
+    session.correctCount++;
+  } else {
+    session.missed.push({
+      question: q.q,
+      yourAnswer: q.options[chosenIndex],
+      correctAnswer: q.options[q.correct]
+    });
+  }
+
+  const explain = document.getElementById('q-explain');
+  explain.innerHTML = `<strong>${isCorrect ? 'Right.' : 'Not quite.'}</strong> ${q.explain}`;
+  explain.classList.add('show');
+  document.getElementById('next-btn').classList.add('show');
+}
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  session.index++;
+  if(session.index >= session.questions.length){
+    showResults();
+  } else {
+    renderQuestion();
+  }
+});
+
+document.getElementById('quit-btn').addEventListener('click', () => {
+  quizView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+  renderTopics();
+});
+
+function showResults(){
+  quizView.classList.add('hidden');
+  resultsView.classList.remove('hidden');
+  const total = session.questions.length;
+  const score = session.correctCount;
+  document.getElementById('score-big').textContent = `${score} / ${total}`;
+
+  if(session.topicId && session.topicId !== 'ALL'){
+    const existing = progressStore[session.topicId];
+    progressStore[session.topicId] = {
+      best: Math.max(score, existing ? existing.best : 0),
+      total
+    };
+  }
+
+  const pct = total ? score/total : 0;
+  let msg;
+  if(pct === 1) msg = `Full marks on "${session.label}." You could argue this in a seminar right now.`;
+  else if(pct >= 0.75) msg = `Solid grasp of "${session.label}." Revisit the ones you missed and it'll stick.`;
+  else if(pct >= 0.5) msg = `You're getting there on "${session.label}" — worth another pass through the outline.`;
+  else msg = `"${session.label}" needs more time. Read the explanations below, then try again.`;
+  document.getElementById('score-msg').textContent = msg;
+
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = "";
+  if(session.missed.length){
+    const heading = document.createElement('div');
+    heading.className = 'section-label';
+    heading.style.margin = '0 0 4px';
+    heading.textContent = 'Review missed questions';
+    reviewList.appendChild(heading);
+    session.missed.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <div class="rq">${m.question}</div>
+        <div class="ra-wrong">Your answer: ${m.yourAnswer}</div>
+        <div class="ra-correct">Correct: ${m.correctAnswer}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  }
+}
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  startQuiz(session.topicId === 'ALL' ? 'ALL' : session.topicId);
+});
+document.getElementById('home-btn').addEventListener('click', () => {
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+  renderTopics();
+});
+document.getElementById('mixed-btn').addEventListener('click', () => startQuiz('ALL'));
+
+renderTopics();
+</script>
+</body>
+</html>
